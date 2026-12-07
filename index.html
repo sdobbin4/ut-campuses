@@ -18,12 +18,14 @@
   --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1f; --muted:#5d5d63; --line:#e3e0d9;
   --orange:#d9661f; --orange-soft:#f6e3d6; --pre:#c9c4ba;
   --knox:#d9661f; --chat:#2b5c8a; --martin:#3e7d4f; --south:#8a4f9e; --memphis:#b23a48;
+  --west:#a9c3d9; --middle:#b9cfa4; --east:#e8c9a0;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#16161a; --surface:#1f1f24; --ink:#efece6; --muted:#a8a5a0; --line:#34333a;
     --orange:#f08a46; --orange-soft:#3a2a20; --pre:#4a4850;
     --knox:#f08a46; --chat:#6aa3d6; --martin:#74b886; --south:#bf8ad1; --memphis:#e07583;
+    --west:#4c6a84; --middle:#5f7a4a; --east:#8a6a3f;
   }
 }
 *{box-sizing:border-box}
@@ -59,12 +61,18 @@ section h2{font-size:32px}
 .stop .num{font-size:13px;color:var(--muted)}
 .stop h3{font-size:26px;margin-top:4px}
 .stop .place{color:var(--muted);font-size:14px;margin-top:-6px;margin-bottom:12px}
+.stop-lms .lms-lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.stop-lms .lms{display:flex;flex-wrap:wrap;gap:8px}
+.lm-btn{font:500 13px Inter,sans-serif;padding:6px 11px;display:inline-flex;align-items:center;gap:7px;text-align:left}
+.lm-btn i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--c)}
+.lm-btn[aria-current="true"]{border-color:var(--c)}
 .stop .controls{margin-top:auto;display:flex;gap:10px;padding-top:16px}
 button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 14px;border-radius:8px;cursor:pointer}
 button.primary{background:var(--orange);border-color:var(--orange);color:#fff}
 button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .pin{width:30px;height:30px;border-radius:50%;color:#fff;font:700 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pin.active{transform:scale(1.25)}
+.region-label{font:700 11px/1.3 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.6;text-align:center;white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
 /* campus cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:28px}
 .card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:22px}
@@ -73,10 +81,32 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:12px 0 0}
 .card dt{color:var(--muted)}
 .card dd{margin:0}
+.card-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin:0 0 14px;background:var(--line)}
+details.events{margin:12px 0;font-size:14px}
+details.events summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details.events summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+details.events ol{list-style:none;padding:0;margin:8px 0 0}
+details.events li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+details.events li b{color:var(--c);font-variant-numeric:tabular-nums}
+details.events sup a{text-decoration:none;font-size:11px}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;margin:12px 0 0;border:0;border-radius:6px;overflow:hidden;background:#000;cursor:pointer}
+.video img{width:100%;height:100%;object-fit:cover;opacity:.7;display:block}
+.video .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font:600 13px Inter,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.8);padding:12px;text-align:center}
+.video .play i{width:54px;height:54px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.video .play i::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:6px;margin:12px 0 0;display:block}
+.stop-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:12px}
+.lm-dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.lm-pop img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-bottom:6px}
+.lm-pop b{display:block;font-size:14px;margin-bottom:2px}
+.lm-pop p{margin:0 0 4px!important;font-size:13px}
+ol#credits{font-size:13px;color:var(--muted);padding-left:20px}
+ol#credits li{margin:4px 0}
 .names{font-size:14px;border-left:2px solid var(--line);padding-left:12px;margin:12px 0}
 .names div{margin:2px 0}
 .names span{color:var(--muted);display:inline-block;min-width:92px}
 /* charts */
+h3.subhead{font-size:22px;margin:36px 0 8px;scroll-margin-top:60px}
 .seg{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
 .seg button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
 @media (prefers-color-scheme: dark){ button.primary,.seg button[aria-pressed="true"]{color:#1d1d1f} }
@@ -106,7 +136,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
   <div class="wrap">
     <div class="kicker">A digital humanities map project</div>
     <h1>One University, Five Campuses</h1>
-    <p class="lede">The University of Tennessee System stretches about 350 miles, from the Smoky Mountain foothills to the Mississippi River. Each of its five campuses began as something else: a frontier college, a Methodist women's school, a Baptist institute. This project maps where they are, when they joined UT, and how many students they serve today.</p>
+    <p class="lede">The University of Tennessee System stretches about 350 miles, from the Smoky Mountain foothills to the Mississippi River, and its five campuses began as very different schools: a frontier college, a Methodist women's school, a Baptist institute. This project follows them in five parts: a map tour across East, Middle, and West Tennessee, with landmarks at each campus; campus profiles with photos, notable events, and videos; a timeline of when each school was founded (1794–1911) and joined UT (1794–2021); enrollment in Fall 2026, when UT reached a record 65,618 students, and the trend since 2022; and campus leadership.</p>
     <div class="byline">By Shanquez Dobbins · Revised November 2026 · Data as of Fall 2026</div>
     <noscript><p class="noscript">This page needs JavaScript for the map, campus cards, and charts. The sources list at the bottom still works without it.</p></noscript>
   </div>
@@ -119,7 +149,6 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <a href="#campuses">Campuses</a>
     <a href="#timeline">Timeline</a>
     <a href="#enrollment">Enrollment</a>
-    <a href="#growth">Growth</a>
     <a href="#leadership">Leadership</a>
     <a href="#sources">Sources</a>
   </div>
@@ -146,10 +175,12 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <div class="tour">
       <div id="map" role="region" aria-label="Map of UT campuses in Tennessee"></div>
       <div class="stop" aria-live="polite">
+        <img id="stopImg" class="stop-img" alt="" hidden>
         <div class="num" id="stopNum"></div>
         <h3 id="stopName"></h3>
         <div class="place" id="stopPlace"></div>
         <p id="stopText"></p>
+        <div id="stopLms" class="stop-lms" hidden><div class="lms-lbl">Landmarks · select one to see it on the map</div><div class="lms"></div></div>
         <div class="controls">
           <button id="prev" type="button">← Previous</button>
           <button id="next" type="button" class="primary">Next stop →</button>
@@ -179,17 +210,13 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 
 <section id="enrollment">
   <div class="wrap">
-    <h2>Who studies where</h2>
-    <p class="intro">Knoxville, the flagship, enrolls about 63% of all UT students. Chattanooga dipped 2.1% in Fall 2026, to the second-highest total in its history, after a record 12,060 in 2025.</p>
+    <h2>Enrollment</h2>
+    <p class="intro">Knoxville, the flagship, enrolls about 63% of all UT students. All five campuses grew between Fall 2022 and Fall 2026, but at very different rates.</p>
+    <h3 class="subhead">Who studies where (Fall 2026)</h3>
     <div class="chart"><svg id="enrollSvg" viewBox="0 0 900 260" role="img" aria-label="Bar chart of Fall 2026 enrollment by campus"></svg></div>
-    <p class="note">Total headcount, Fall 2026, as reported by the UT System. The five campuses add up exactly to the 65,618 systemwide total.</p>
-  </div>
-</section>
-
-<section id="growth">
-  <div class="wrap">
-    <h2>Five years of growth</h2>
-    <p class="intro">All five campuses grew between Fall 2022 and Fall 2026, but at very different rates. Knoxville, Martin, and Southern each grew by about a fifth. Chattanooga grew 5%, and the Health Science Center less than 1%. Switch to “Growth since 2022” to compare campuses of very different sizes.</p>
+    <p class="note">Total headcount, Fall 2026, as reported by the UT System. The five campuses add up exactly to the 65,618 systemwide total. Chattanooga dipped 2.1% in Fall 2026, to the second-highest total in its history, after a record 12,060 in 2025.</p>
+    <h3 class="subhead" id="growth">Five years of growth (2022–2026)</h3>
+    <p class="intro">Knoxville, Martin, and Southern each grew by about a fifth. Chattanooga grew 5%, and the Health Science Center less than 1%. Switch to “Growth since 2022” to compare campuses of very different sizes.</p>
     <div class="seg" role="group" aria-label="Chart view">
       <button type="button" id="viewCount" aria-pressed="true">Students</button>
       <button type="button" id="viewGrowth" aria-pressed="false">Growth since 2022</button>
@@ -214,7 +241,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 <section id="sources">
   <div class="wrap">
     <h2>Sources &amp; method</h2>
-    <p class="intro">Campus locations are approximate main-campus centroids. Basemap © OpenStreetMap contributors. The page uses no copyrighted logos or photos. Each campus is shown by a color instead.</p>
+    <p class="intro">Campus locations are approximate main-campus centroids. Basemap © OpenStreetMap contributors. Photos are freely licensed from Wikimedia Commons and credited below; the page uses no logos. Embedded videos are hosted by YouTube and belong to their channels. Tennessee’s outline and Grand Divisions are drawn from US Census county boundaries (via us-atlas) using the county lists in Tennessee Code Annotated, Title 4, Chapter 1, Part 2.</p>
     <ol class="sources">
       <li>UT System, “<a href="https://tennessee.edu/news/2026/09/25/ut-system-enrollment-continues-to-grow-as-tennesseans-show-confidence-in-value-of-higher-education/">UT System Enrollment Continues to Grow as Tennesseans Show Confidence in Value of Higher Education</a>,” Sept. 25, 2026.</li>
       <li>UT System, “<a href="https://tennessee.edu/news/2025/09/17/ut-reaches-record-enrollment-preparing-more-graduates-for-tennessee-jobs/">UT Reaches Record Enrollment, Preparing More Graduates for Tennessee Jobs</a>,” Sept. 17, 2025.</li>
@@ -228,6 +255,8 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
       <li>UT Health Science Center, “<a href="https://www.uthsc.edu/about/">About UTHSC</a>” (1911 founding of the Memphis campus).</li>
       <li>Wikipedia, “<a href="https://en.wikipedia.org/wiki/University_of_Tennessee_system">University of Tennessee system</a>” and linked campus articles (founding names).</li>
     </ol>
+    <h3 class="subhead">Image credits</h3>
+    <ol id="credits"></ol>
   </div>
 </section>
 </main>
@@ -235,6 +264,8 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 <footer><div class="wrap">Revised from the ArcGIS StoryMap “<a href="https://storymaps.arcgis.com/stories/6adf22b80945412ab673669125c3f062">UT Campuses</a>” (Oct. 2026). Built with Leaflet and OpenStreetMap.</div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="tn-regions.js"></script>
+<script src="content.js"></script>
 <script>
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const campuses = [
@@ -246,7 +277,7 @@ const campuses = [
     founded:1886, joined:1969, history:{2022:11283,2023:11380,2024:11834,2025:12060,2026:11809}, chancellor:"Lori Mann Bruce", role:"Metropolitan comprehensive university",
     names:[["1886","Chattanooga University"],["1889","Grant University"],["1907","University of Chattanooga"],["1969","UT Chattanooga"]],
     text:"Opened in 1886 as Chattanooga University. It was a private school for most of a century, then merged with Chattanooga City College to join UT in 1969. Its Fall 2025 enrollment of 12,060 was the largest in campus history." },
-  { id:"south", name:"UT Southern", city:"Pulaski · Middle Tennessee", ll:[35.1972,-87.0336],
+  { id:"south", name:"UT Southern", city:"Pulaski · Middle Tennessee", ll:[35.2009,-87.0374],
     founded:1870, joined:2021, history:{2022:934,2023:978,2024:1046,2025:1132,2026:1110}, chancellor:"Melinda Arnold", role:"Regional university serving southern Middle Tennessee",
     names:[["1870","Martin Female College"],["1908","Martin College"],["1986","Martin Methodist College"],["2021","UT Southern"]],
     text:"Founded in Pulaski in 1870 as a Methodist women's college. It became the system's newest campus in 2021, after 151 years as an independent school. Joining UT brought public tuition rates to students in south-central Tennessee." },
@@ -262,29 +293,86 @@ const campuses = [
 campuses.forEach(c => { c.color = css("--"+c.id); c.enroll = c.history[2026]; });
 
 // ----- map tour (east to west order already) -----
-const map = L.map("map",{scrollWheelZoom:false}).setView([35.85,-86.4],7);
+const map = L.map("map",{scrollWheelZoom:false,zoomSnap:0.25}).setView([35.85,-86.4],7);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const markers = campuses.map((c,i)=>{
-  const m = L.marker(c.ll,{icon:L.divIcon({className:"",html:`<div class="pin" style="background:${c.color}">${i+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),title:c.name,keyboard:true}).addTo(map);
+  const m = L.marker(c.ll,{icon:L.divIcon({className:"",html:`<div class="pin" style="background:${c.color}">${i+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),title:c.name,keyboard:true,zIndexOffset:1000}).addTo(map);
   m.on("click",()=>go(i));
   return m;
 });
+// ----- Tennessee outline, faded neighbors, Grand Divisions (map choice A; delete this call for choice B) -----
+function addRegionLayer(map){
+  const g=L.layerGroup().addTo(map), off={interactive:false};
+  if(!map.getPane("regionLabels")){ const p=map.createPane("regionLabels"); p.style.zIndex=450; p.style.pointerEvents="none"; }
+  const world=[[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]];
+  const holes=(TN.outline.type==="MultiPolygon"?TN.outline.coordinates:[TN.outline.coordinates]).map(p=>p[0]);
+  L.geoJSON({type:"Polygon",coordinates:[world,...holes]},{...off,style:{stroke:false,fillColor:css("--bg"),fillOpacity:.7,className:"tn-fade"}}).addTo(g);
+  ["west","middle","east"].forEach(d=>L.geoJSON(TN.regions[d],{...off,style:{stroke:false,fillColor:css("--"+d),fillOpacity:.4}}).addTo(g));
+  L.geoJSON(TN.borders,{...off,style:{color:css("--muted"),weight:1.5,dashArray:"5 5",opacity:.8}}).addTo(g);
+  L.geoJSON(TN.outline,{...off,style:{color:css("--ink"),weight:2.5,fill:false,opacity:.85}}).addTo(g);
+  [["West<br>Tennessee",[35.62,-89.05]],["Middle<br>Tennessee",[35.72,-86.2]],["East<br>Tennessee",[36.32,-84.45]]].forEach(([t,ll])=>
+    L.marker(ll,{...off,keyboard:false,pane:"regionLabels",icon:L.divIcon({className:"",html:`<div class="region-label">${t}</div>`,iconSize:[110,32],iconAnchor:[55,16]})}).addTo(g));
+  return g;
+}
+if(window.TN) addRegionLayer(map);
 L.polyline(campuses.map(c=>c.ll),{color:css("--muted"),weight:2,dashArray:"4 6",opacity:.6}).addTo(map);
 let cur=-1;
+// ----- landmarks: shown when zoomed in to a campus (zoom >= 10) -----
+const landmarkLayer = L.layerGroup(), lmMarkers = {};
+(function(){
+  const C=window.CONTENT; if(!C) return;
+  const e=t=>String(t).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[ch]);
+  C.landmarks.forEach(l=>{
+    const camp=campuses.find(c=>c.id===l.campus), p=C.photos[l.photo], s=C.sources[l.src];
+    lmMarkers[l.id] = L.marker(l.ll,{title:l.name,keyboard:true,riseOnHover:true,
+      icon:L.divIcon({className:"",html:`<div class="lm-dot" style="background:${camp.color}"></div>`,iconSize:[16,16],iconAnchor:[8,8]})})
+     .bindPopup(`<div class="lm-pop">${p?`<img src="${p.src}" alt="${e(p.alt)}" title="${e(`“${p.title}” by ${p.author}, ${p.license}`)}">`:""}<b style="color:${camp.color}">${e(l.name)}</b><p>${e(l.text)}</p><a href="${e(s.url)}">Source</a> · ${e(camp.name)}</div>`,{maxWidth:240,minWidth:200})
+     .addTo(landmarkLayer);
+  });
+  const sync=()=>{ map.getZoom()>=10 ? landmarkLayer.addTo(map) : landmarkLayer.remove(); };
+  map.on("zoomend",sync); sync();
+})();
+// side-panel landmark buttons: zoom the map to a landmark and open its photo pop-up
+function showLandmark(id){
+  const l=((window.CONTENT||{}).landmarks||[]).find(x=>x.id===id), m=lmMarkers[id]; if(!l||!m) return;
+  stopLms.querySelectorAll(".lm-btn").forEach(b=>b.setAttribute("aria-current", b.dataset.lm===id));
+  const r=document.getElementById("map").getBoundingClientRect();
+  if(r.top<0||r.bottom>innerHeight) document.getElementById("map").scrollIntoView({block:"center",behavior:reduceMotion?"auto":"smooth"});
+  let done=false; const open=()=>{ if(done) return; done=true; landmarkLayer.addTo(map); m.openPopup(); };
+  map.once("moveend",open); setTimeout(open,1800);
+  const z=Math.max(map.getZoom(),16);
+  reduceMotion ? map.setView(l.ll,z) : map.flyTo(l.ll,z,{duration:1});
+}
+stopLms.addEventListener("click",e=>{ const b=e.target.closest(".lm-btn"); if(b) showLandmark(b.dataset.lm); });
 function go(i){
-  cur=(i+campuses.length)%campuses.length; const c=campuses[cur];
+  cur=(i+campuses.length)%campuses.length; const c=campuses[cur]; map.closePopup();
   stopNum.textContent=`Stop ${cur+1} of ${campuses.length}`;
   stopName.textContent=c.name; stopName.style.color=c.color;
   stopPlace.textContent=c.city; stopText.textContent=c.text;
+  const p=(window.CONTENT||{photos:{}}).photos[c.id];
+  const lmList=((window.CONTENT||{}).landmarks||[]).filter(l=>l.campus===c.id);
+  stopLms.style.setProperty("--c",c.color);
+  stopLms.querySelector(".lms").innerHTML=lmList.map(l=>`<button type="button" class="lm-btn" data-lm="${l.id}"><i></i>${l.name.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[ch])}</button>`).join("");
+  stopLms.hidden=!lmList.length;
+  if(p){ stopImg.src=p.src; stopImg.alt=p.alt; stopImg.title=`“${p.title}” by ${p.author}, ${p.license}`; stopImg.hidden=false; } else stopImg.hidden=true;
   markers.forEach((m,j)=>m.getElement()?.firstChild.classList.toggle("active",j===cur));
-  reduceMotion ? map.setView(c.ll,11) : map.flyTo(c.ll,11,{duration:1.2});
+  // frame the campus pin and its landmarks so they don't hide under the pin
+  // frame only nearby landmarks (outlying ones stay reachable from the side-panel list), then zoom in until no pins overlap
+  const lms=((window.CONTENT||{}).landmarks||[]).filter(l=>l.campus===c.id&&map.distance(c.ll,l.ll)<=1200).map(l=>l.ll);
+  const fb=L.latLngBounds([c.ll,...lms]).pad(0.35), ctr=lms.length?fb.getCenter():c.ll;
+  const gap=zz=>{ const pin=map.project(c.ll,zz), pts=lms.map(ll=>map.project(ll,zz)); let m=Infinity;
+    pts.forEach((p,i)=>{ m=Math.min(m,p.distanceTo(pin)-8); pts.slice(i+1).forEach(q=>m=Math.min(m,p.distanceTo(q))); }); return m; };
+  let z=lms.length?Math.min(map.getBoundsZoom(fb),16):11;
+  while(lms.length && gap(z)<22 && z<17.5) z+=0.25;
+  reduceMotion ? map.setView(ctr,z) : map.flyTo(ctr,z,{duration:1.4});
 }
-function overview(){ cur=-1; stopNum.textContent="Start";
+function overview(){ cur=-1; map.closePopup(); stopNum.textContent="Start";
   stopName.textContent="Across Tennessee"; stopName.style.color="";
   stopPlace.textContent="5 campuses · about 350 miles end to end";
-  stopText.textContent="The pins run from Knoxville in the east to Memphis on the Mississippi River. Press Next to visit each campus.";
-  map.fitBounds(L.latLngBounds(campuses.map(c=>c.ll)).pad(0.15));
+  stopText.textContent="The pins run from Knoxville in the east to Memphis on the Mississippi River. Press Next to visit each campus. Zoom in on a campus to see its landmarks.";
+  stopImg.hidden=true; stopLms.hidden=true;
+  map.fitBounds(window.TN ? L.geoJSON(TN.outline).getBounds() : L.latLngBounds(campuses.map(c=>c.ll)).pad(0.15),{padding:[12,12]});
   markers.forEach(m=>m.getElement()?.firstChild.classList.remove("active"));
 }
 next.onclick=()=>cur===campuses.length-1?overview():go(cur+1);
@@ -297,13 +385,36 @@ document.getElementById("tour").addEventListener("keydown",e=>{
 overview();
 
 // ----- cards -----
-cards.innerHTML = campuses.map(c=>`
+// ----- content: sources, photos, events, videos -----
+const CONTENT_ = window.CONTENT || {photos:{},events:{},landmarks:[],videos:{},sources:[]};
+const esc = t => String(t).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[ch]);
+const srcList = document.querySelector("ol.sources"), BASE_SRC = srcList.children.length;
+const srcNum = i => BASE_SRC + i + 1;
+srcList.insertAdjacentHTML("beforeend", CONTENT_.sources.map((s,i)=>`<li id="src-${srcNum(i)}"><a href="${esc(s.url)}">${esc(s.label)}</a></li>`).join(""));
+const photo = id => CONTENT_.photos[id];
+const credit = p => `“${p.title}” by ${p.author}, ${p.license}`;
+document.getElementById("credits").innerHTML = Object.entries(CONTENT_.photos).map(([id,p])=>
+  `<li>${esc(p.alt)}: <a href="${esc(p.page)}">“${esc(p.title)}”</a> by ${esc(p.author)}, <a href="${esc(p.licenseUrl)}">${esc(p.license)}</a>, via Wikimedia Commons.</li>`).join("");
+
+cards.innerHTML = campuses.map(c=>{ const p=photo(c.id), ev=CONTENT_.events[c.id]||[], v=CONTENT_.videos[c.id];
+  const lm=CONTENT_.landmarks.find(l=>l.campus===c.id&&l.photo!==c.id), vp=(lm&&photo(lm.photo))||p; return `
   <article class="card" style="--c:${c.color}">
+    ${p?`<img class="card-photo" src="${p.src}" alt="${esc(p.alt)}" title="${esc(credit(p))}" loading="lazy">`:""}
     <h3>${c.name}</h3><div class="sub">${c.city}</div>
     <p>${c.text}</p>
     <div class="names">${c.names.map(([y,n])=>`<div><span>${y}</span>${n}</div>`).join("")}</div>
+    ${ev.length?`<details class="events"><summary>Notable events (${ev.length})</summary><ol>${ev.map(e=>`<li><b>${e.year}</b><span>${esc(e.text)} <sup><a href="#src-${srcNum(e.src)}" aria-label="Source ${srcNum(e.src)}">[${srcNum(e.src)}]</a></sup></span></li>`).join("")}</ol></details>`:""}
+    ${v?`<button type="button" class="video" data-vid="${esc(v.id)}" data-title="${esc(v.title)}" aria-label="Play video: ${esc(v.title)} (${esc(v.channel)})">${vp?`<img src="${vp.src}" alt="" loading="lazy">`:""}<span class="play"><i></i>${esc(v.title)}<small>${esc(v.channel)} · YouTube</small></span></button>`:""}
     <dl><dt>Role</dt><dd>${c.role}</dd><dt>Founded</dt><dd>${c.founded}</dd><dt>Joined UT</dt><dd>${c.joined===c.founded?"From founding":c.joined}</dd><dt>Fall 2026</dt><dd>${c.enroll.toLocaleString()} students</dd></dl>
-  </article>`).join("");
+  </article>`; }).join("");
+cards.addEventListener("click", e=>{
+  const b=e.target.closest("button.video"); if(!b) return;
+  const f=document.createElement("iframe");
+  f.className="video-frame"; f.title=b.dataset.title; f.loading="lazy";
+  f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true;
+  f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(b.dataset.vid)+"?autoplay=1";
+  b.replaceWith(f); f.focus();
+});
 
 leaders.innerHTML = campuses.map(c=>`<tr><td><span style="color:${c.color}">●</span> ${c.name}</td><td>${c.chancellor}</td></tr>`).join("");
 
